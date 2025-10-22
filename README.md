@@ -1,4 +1,4 @@
-# schose.splunksecrets (Ansible Collection)
+# batchworksde.splunksecrets (Ansible Collection)
 
 Manage encrypted passwords in Splunk INI configuration files (e.g. `authentication.conf`).
 The module reads the current encrypted value from a stanza/key, decrypts it using `splunk.secret`, compares it with the desired cleartext password, and updates the file if needed.
@@ -15,7 +15,7 @@ You can install this collection from Ansible Galaxy, from GitHub via requirement
 ### A) From Ansible Galaxy (recommended)
 
 ```bash
-ansible-galaxy collection install git+https://github.com/schose/splunksecrets.git,main
+ansible-galaxy collection install git+https://github.com/batchworksde/splunksecrets.git,main
 ```
 
 ### B) From GitHub (requirements.yml)
@@ -24,7 +24,7 @@ Create a `requirements.yml`:
 
 ```yaml
 collections:
-  - name: git+https://github.com/schose/splunksecrets.git
+  - name: git+https://github.com/batchworksde/splunksecrets.git
     type: git
     version: main   # or a tag, e.g. 1.0.0
 ```
@@ -40,7 +40,7 @@ ansible-galaxy collection install -r requirements.yml --force
 ```bash
 # in the collection root
 ansible-galaxy collection build
-ansible-galaxy collection install ./schose-splunksecrets-*.tar.gz --force
+ansible-galaxy collection install ./batchworksde-splunksecrets-*.tar.gz --force
 ```
 
 ## Use in a playbook
@@ -53,7 +53,7 @@ FQCN:
 - hosts: all
   tasks:
     - name: set passwords in authentication.conf
-      schose.splunksecrets.splunksecrets:
+      batchworksde.splunksecrets.splunksecrets:
         splunksecretfile: "/opt/splunk/etc/auth/splunk.secret"
         password: "MySecretPassword42!"
         path: "/opt/splunk/etc/apps/your_app/default/authentication.conf"
@@ -66,7 +66,7 @@ With `collections:`:
 ```yaml
 - hosts: all
   collections:
-    - schose.splunksecrets
+    - batchworksde.splunksecrets
   tasks:
     - name: set passwords in authentication.conf
       splunksecrets:
@@ -99,12 +99,6 @@ ansible-playbook -i inventory.ini play.yml --check
 - Ansible
 - For `$7$` (AES‑GCM): Python package `cryptography` (for `$1$`, a pure‑Python RC4 fallback is used if needed)
 
-Tip: If running on localhost, ensure Ansible uses your venv’s Python, e.g. via inventory:
-
-```ini
-[local]
-localhost ansible_connection=local ansible_python_interpreter=/path/to/venv/bin/python3
-```
 
 ## Troubleshooting
 
@@ -125,5 +119,4 @@ localhost ansible_connection=local ansible_python_interpreter=/path/to/venv/bin/
 ## References / Credits
 
 - Crypto implementation is based on Hurricane Labs’ project:
-  - https://github.com/HurricaneLabs/splunksecrets (original `splunk.py`)
-  - This collection adapts it as `plugins/module_utils/splunk_crypto.py` for Ansible usage.
+  - https://github.com/HurricaneLabs/splunksecrets (`splunk.py` adopted in `splunksecrets.py`)
